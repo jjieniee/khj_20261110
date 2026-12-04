@@ -144,6 +144,21 @@ body>header#header{margin-bottom:calc(-1 * var(--nav));}body.gp-at-hero>header#h
 .chapter-list button{border:0;text-align:left}.chapter-menu[hidden],.chapter-list[hidden],.gamebar a[hidden]{display:none}
 .foot-links{padding-right:5.6rem}
 @media(max-width:850px){#training{padding-bottom:calc(60px + env(safe-area-inset-bottom))}.foot-links{padding-right:0}footer .wrap{padding-bottom:calc(58px + env(safe-area-inset-bottom))}}
+
+/* Global portfolio navigation: independent of the hidden hero header and page flow. */
+.site-global-nav{position:fixed;top:max(7px,env(safe-area-inset-top));right:max(clamp(10px,2vw,24px),env(safe-area-inset-right));z-index:40;color:#e3d7e1;font:700 13px/1.5 "DM Sans","Noto Sans KR",sans-serif}
+body.gp-at-hero>.site-global-nav{top:max(66px,calc(env(safe-area-inset-top) + 52px))}
+.site-global-toggle{display:grid;place-items:center;width:44px;height:44px;padding:9px;border:1px solid #746071;border-radius:4px;background:#19171bf5;color:#e3d7e1;box-shadow:none}
+.site-global-toggle svg{width:24px;height:24px;display:block}
+.site-global-toggle .global-close-icon,.site-global-toggle[aria-expanded="true"] .global-open-icon{display:none}
+.site-global-toggle[aria-expanded="true"] .global-close-icon{display:block}
+.site-global-panel{position:absolute;top:calc(100% + 7px);right:0;width:min(240px,calc(100vw - 40px));max-height:calc(100dvh - 70px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;display:grid;padding:8px;background:#19171b;border:1px solid #746071;border-radius:4px;box-shadow:0 8px 24px #0006;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+body.gp-at-hero>.site-global-nav .site-global-panel{max-height:calc(100dvh - 130px - env(safe-area-inset-top))}
+.site-global-nav.is-open .site-global-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition-delay:0s}
+.site-global-panel a{display:flex;align-items:center;min-height:44px;padding:8px 12px;color:#e3d7e1;text-decoration:none;border-radius:2px}
+.site-global-panel a:hover,.site-global-panel a:focus-visible,.site-global-toggle:hover{background:#3e323b;color:#f5c2d0}
+.site-global-panel a:focus-visible,.site-global-toggle:focus-visible{outline:2px solid #f5c2d0;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.site-global-panel{transition:none}}
 </style></head><body><header id="header"><div class="wrap bar"><a class="brand" href="https://jjieniee.github.io/khj_20261110/index.html#hero" aria-label="Jiniee 포트폴리오 홈">JINIEE / CASE STUDY</a></div></header><main>
 <section id="hero" class="gp-stage" aria-label="GAME PROLOGUE"><div class="gp-stars" aria-hidden="true"></div><div class="gp-sky-top" aria-hidden="true"></div><div class="gp-scenery" aria-hidden="true"></div><div class="gp-frame" aria-hidden="true"></div><div class="gp-header" role="banner"><span>JINIEE / CASE STUDY</span><span>01 / PROLOGUE</span></div><div class="gp-main-ui"><div class="gp-branding"><div class="gp-eyebrow">GAME START</div><img class="gp-title" src="assets/img/case-study/card-news/hero-v03/title.png" alt="운동 초보자들이 자주 하는 실수"><div class="gp-tag">RETRO SIMULATION CARD NEWS</div></div><nav class="gp-menu" aria-label="MAIN MENU"><button data-gp-target="training" data-enter-game><strong><span>▸</span>START GAME</strong><small>공주님을 직접 육성하기</small></button><button data-gp-target="play" ><strong><span>▸</span>GALLERY</strong><small>카드뉴스 작품 감상</small></button><button data-gp-target="making" ><strong><span>▸</span>MAKING OF</strong><small>기획 의도 및 제작 과정</small></button><button data-gp-target="credits" ><strong><span>▸</span>CREDITS</strong><small>제작자 정보 및 엔딩 크레딧</small></button></nav></div><div class="gp-footer" role="contentinfo"><div class="gp-meta">CARD NEWS / PHOTOSHOP / CASE STUDY</div><button type="button" class="gp-back">← ALL WORKS</button></div><div class="gp-curtain-layer" aria-hidden="true"><canvas class="gp-curtain-canvas" aria-hidden="true"></canvas></div><button type="button" class="gp-skip-intro">인트로 건너뛰기</button></section>
 <section class="section scene" id="concept"><div class="wrap split"><div class="copy"><span class="label">01 / MEMORY OF THE 90s</span><h2>고전 육성게임,<br/>프린세스 메이커를<br/>기억하시나요?</h2><p>공주님의 한 달을 고민하며 스케줄을 짜고, 능력치 하나가 오를 때마다 기뻐하던 시절. 어떤 엔딩을 맞이할지 설레며 지켜보던 그때.</p></div><div><div class="retro"><div class="topline"><h3>한 달의 스케줄</h3><small>MONTH 01</small></div><div class="sched"><div class="slot">교육</div><div class="slot">아르바이트</div><div class="slot">무술 수련</div><div class="slot rest">휴식</div></div><div class="meter"><span>체력</span><b style="--value:80%"></b></div><div class="meter"><span>능력치</span><b style="--value:60%"></b></div><div class="meter danger"><span>피로도</span><b style="--value:25%"></b></div><div class="menu"><span>SCHEDULE</span><span>STATUS</span><span>SAVE FILE</span></div></div><div class="caption">고전 육성게임의 기억을 표현한 신규 웹 연출 그래픽</div></div></div></section>
@@ -317,6 +332,7 @@ if('IntersectionObserver' in window&&Element.prototype.animate){
  // A deliberate wheel gesture moves one scene on desktop. Oversized sections retain native scrolling.
  let wheelSum=0,wheelTime=0,lockUntil=0;
  window.addEventListener('wheel',e=>{if(document.querySelector('dialog[open]')||e.target.closest('.chapter-menu'))return;
+  if(document.querySelector('.site-global-nav.is-open'))return;
   if(motionPreference.matches||matchMedia('(max-width:850px)').matches||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
   const now=performance.now(),dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1),d=Math.sign(dy);
   if(now<lockUntil){e.preventDefault();return;}
@@ -348,7 +364,19 @@ function ecStart(from=0){cancelAnimationFrame(ecRaf);ecTime=motionPreference.mat
 ec('Pause').onclick=()=>ecPlaying?ecStop():ecStart(ecTime);ec('Skip').onclick=()=>ecStop(35);ec('Replay').onclick=()=>ecStart(0);
 function ecEvaluate(){const r=el('credits').getBoundingClientRect(),top=document.querySelector('header').getBoundingClientRect().bottom,available=Math.max(1,innerHeight-top),visible=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,top));if(visible<=1){if(!ecArmed){ecArmed=true;ecStop(35)}}else if(ecArmed&&visible>=Math.min(available,r.height)*.65){ecArmed=false;ecStart(0)}}
 addEventListener('scroll',ecEvaluate,{passive:true});addEventListener('resize',()=>{ecRender();ecEvaluate()},{passive:true});motionPreference.addEventListener('change',()=>{if(motionPreference.matches)ecStop(35)});ecRender();ecEvaluate();
-</script><nav class="chapter-menu" aria-label="콘텐츠 바로가기" hidden>
+</script><nav class="site-global-nav" aria-label="포트폴리오 공통 메뉴">
+ <button type="button" class="site-global-toggle" id="site-global-toggle" aria-controls="site-global-panel" aria-expanded="false" aria-label="포트폴리오 메뉴 펼치기">
+  <svg class="global-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  <svg class="global-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+ </button>
+ <div class="site-global-panel" id="site-global-panel" inert aria-hidden="true">
+  <a href="index.html#hero">Home</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#resume">Resume</a>
+  <a href="index.html#portfolio">Portfolio</a>
+  <a href="index.html#contact">Contact</a>
+ </div>
+</nav><nav class="chapter-menu" aria-label="콘텐츠 바로가기" hidden>
  <div class="chapter-list" id="chapter-list" hidden>
   <button data-chapter="hero">MAIN MENU</button>
   <button data-chapter="training">START GAME</button>
@@ -390,6 +418,23 @@ addEventListener('scroll',ecEvaluate,{passive:true});addEventListener('resize',(
  }
  const menu=document.querySelector('.chapter-menu'), list=document.getElementById('chapter-list');
  const toggle=document.getElementById('chapter-toggle'), items=[...list.querySelectorAll('button')];
+
+ const globalNav=document.querySelector('.site-global-nav'),globalToggle=document.getElementById('site-global-toggle'),globalPanel=document.getElementById('site-global-panel');
+ function setGlobalMenu(open,restore=false){
+  globalNav.classList.toggle('is-open',open);
+  globalToggle.setAttribute('aria-expanded',String(open));
+  globalToggle.setAttribute('aria-label',open?'포트폴리오 메뉴 닫기':'포트폴리오 메뉴 펼치기');
+  if(!open&&(restore||globalPanel.contains(document.activeElement)))globalToggle.focus({preventScroll:true});
+  globalPanel.inert=!open;
+  globalPanel.setAttribute('aria-hidden',String(!open));
+  if(open)globalPanel.querySelector('a').focus({preventScroll:true});
+ }
+ globalToggle.onclick=()=>{const open=globalToggle.getAttribute('aria-expanded')!=='true';if(open)closeMenu();setGlobalMenu(open,!open)};
+ globalPanel.addEventListener('click',e=>{if(e.target.closest('a'))setGlobalMenu(false)});
+ document.addEventListener('pointerdown',e=>{if(globalNav.classList.contains('is-open')&&!globalNav.contains(e.target))setGlobalMenu(false)});
+ document.addEventListener('focusin',e=>{if(globalNav.classList.contains('is-open')&&!globalNav.contains(e.target))setGlobalMenu(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&globalNav.classList.contains('is-open')){e.preventDefault();e.stopImmediatePropagation();setGlobalMenu(false,true)}},true);
+ globalNav.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
  const sections=[...document.querySelectorAll('main > section')];
  const groups={hero:'hero',play:'play',visual:'making',process:'making',epilogue:'credits','ending-status':'credits',credits:'credits'};
  function closeMenu(restore=false){
@@ -400,6 +445,7 @@ addEventListener('scroll',ecEvaluate,{passive:true});addEventListener('resize',(
  function syncMenu(){
   const host=room.open?room:zoom.open?zoom:document.body;
   if(menu.parentNode!==host)host.append(menu);
+  if(globalNav.parentNode!==host){if(globalNav.classList.contains('is-open'))setGlobalMenu(false);host.append(globalNav)}
   const edge=document.getElementById('header').offsetHeight+4;
   const active=sections.find(section=>section.getBoundingClientRect().bottom>edge)||sections.at(-1);
   const current=room.open?'training':zoom.open?'play':groups[active.id]||'training';
@@ -417,6 +463,7 @@ addEventListener('scroll',ecEvaluate,{passive:true});addEventListener('resize',(
  function scheduleMenu(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;syncMenu()})}}
  toggle.onclick=()=>{
   if(!list.hidden){closeMenu(true);return}
+  if(globalNav.classList.contains('is-open'))setGlobalMenu(false);
   list.hidden=false;toggle.setAttribute('aria-expanded','true');items[0].focus({preventScroll:true});
  };
  list.onclick=e=>{
@@ -431,6 +478,7 @@ addEventListener('scroll',ecEvaluate,{passive:true});addEventListener('resize',(
   if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();closeMenu(true)}
  },true);
  function route(id,move=true){
+  if(globalNav.classList.contains('is-open'))setGlobalMenu(false);
   closeMenu();
   if(zoom.open)zoom.close();
   if(id==='training'){
